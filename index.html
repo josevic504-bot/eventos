@@ -357,7 +357,22 @@ dialog h3{font-size:18px}
 .lg{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-2px;margin-right:5px;border:2px solid var(--pri);background:var(--pri2)}.lg.lg-full{background:var(--pri)}.lg.lg-empty{border-style:dashed;border-color:var(--mut);background:none}.lg.lg-over{border-color:#c0392b;background:#fdecea}
 .lm{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}.lm>div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}.lm ul{margin:6px 0 0;padding-left:18px;font-size:13.5px}
 body.pubm header,body.pubm .bnav,body.pubm #banner,body.pubm .licbar,body.pubm .liclock,body.pubm footer.credit{display:none!important}body.pubm{padding-bottom:0!important}
-.pubbox{max-width:840px;margin:0 auto}.pubh{text-align:center;margin:10px 0 16px}.pubh h2{font-size:30px;margin:4px 0}.pubok{border-color:var(--ok);text-align:center}
+.pubbox{max-width:840px;margin:0 auto}
+.vit{max-width:980px;margin:0 auto}
+.vit-h{text-align:center;padding:18px 10px 8px}.vit-h .lg{width:86px;height:86px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--card),0 6px 20px rgba(0,0,0,.12);margin-bottom:10px;background:#fff}
+.vit-h h1{font-size:34px;margin:0;line-height:1.1}.vit-h .k{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:8px 0 4px}.vit-h p{margin:8px auto 0;max-width:560px;color:var(--mut)}
+.vit-cta{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+.vit-s{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin:26px 4px 10px;text-align:center}
+.vit-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+@media(max-width:520px){.vit-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.vit-h h1{font-size:28px}}
+.vit-c{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:20px}
+.vit-c.hi{box-shadow:0 0 0 3px var(--gold)}
+.vit-c .ph{aspect-ratio:1/1;background:var(--pri2) center/cover no-repeat;display:grid;place-items:center;color:var(--mut)}
+.vit-c .b{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}.vit-c .b b{font-weight:600;line-height:1.25}.vit-c .b .note{font-size:12.5px}
+.vit-c .pr{font-weight:600;color:var(--pri);margin-top:auto;padding-top:4px}.vit-c .btn{margin-top:8px;justify-content:center}
+.vit-f{text-align:center;margin:30px 0 10px;font-size:13.5px;color:var(--mut)}.vit-f a{color:var(--pri);font-weight:600}
+.sw{position:relative;display:inline-block;width:52px;height:30px;flex:none;cursor:pointer}.sw input{opacity:0;width:0;height:0;position:absolute}.sw span{position:absolute;inset:0;border-radius:99px;background:var(--line);transition:.2s}.sw span::after{content:'';position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:.2s}.sw input:checked+span{background:var(--pri)}.sw input:checked+span::after{transform:translateX(22px)}
+.vitsel{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.vitsel input{width:20px;height:20px;flex:none;accent-color:var(--pri)}.vitsel .t{flex:1;min-width:0}.vitsel .t b{font-weight:500}.pubh{text-align:center;margin:10px 0 16px}.pubh h2{font-size:30px;margin:4px 0}.pubok{border-color:var(--ok);text-align:center}
 .rsvp{background:var(--card);border-radius:26px;padding:32px 22px 22px;text-align:center;box-shadow:var(--shadow);border:1px solid var(--line);max-width:480px;margin:20px auto}
 .rsvp-k{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--qa)}.rsvp-t{font-size:38px;line-height:1.1;margin:10px 0 0;font-weight:600}
 .rsvp .q-orn{color:var(--qa);margin:18px 0}.rsvp-hi{font-size:16px;margin:0 0 16px}
@@ -561,7 +576,7 @@ const DL=document.getElementById('dlg');
 
 function load(){try{const r=localStorage.getItem(KEY);if(r)return Object.assign(blank(),JSON.parse(r));}catch(e){}return blank();}
 var _last='';
-function save(){const s=JSON.stringify(D);if(CLOUD){if(s!==_last){_last=s;cloudMark();}return;}
+function save(){const s=JSON.stringify(D);if(CLOUD){if(s!==_last){_last=s;cloudMark();vitLater();}return;}
   try{localStorage.setItem(KEY,s);}catch(e){alert('No se pudo guardar en este navegador. Exportá un respaldo desde Ajustes.');}}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2439,12 +2454,13 @@ async function pubSync(force){
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pubSync();});
 
 /* ===== Páginas públicas: firma del contrato y confirmación de asistencia ===== */
-const PUBQ=new URLSearchParams(location.search),PUBT=PUBQ.get('c')?'con':PUBQ.get('r')?'rsvp':PUBQ.get('k')?'cot':'';
+const PUBQ=new URLSearchParams(location.search),PUBT=PUBQ.get('c')?'con':PUBQ.get('r')?'rsvp':PUBQ.get('k')?'cot':PUBQ.get('v')?'vit':'';
 let PUBD=null;
 const pubCall=(accion,extra)=>fetch(LIC_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({accion,...extra})}).then(r=>r.json());
 async function pubInit(){
   document.body.classList.add('pubm');$('main').innerHTML='<div class="pubbox"><div class="mono serif spin" style="margin:40px auto 10px">✦</div><p class="note" style="text-align:center">Cargando…</p></div>';
   if(!CLOUD){$('main').innerHTML='<div class="panel empty">Este enlace no está disponible.</div>';return;}
+  if(PUBT==='vit')return vitInit();
   try{const r=await pubCall('pubVer',{token:PUBQ.get('c')||PUBQ.get('r')||PUBQ.get('k')});if(!r.ok)throw new Error(r.msg||'');PUBD=r;applyTema((r.datos&&r.datos.tema)||'ciruela');document.title=(r.datos&&r.datos.neg)||'Eventos';
     r.tipo==='con'?pubCon():r.tipo==='cot'?pubCot():pubRsvp();}
   catch(e){$('main').innerHTML=`<div class="pubbox"><div class="panel empty"><b>No pudimos abrir este enlace.</b><br>${esc(e.message&&!/fetch|json|token/i.test(e.message)?e.message:'Revisá tu conexión a internet e intentá de nuevo.')}</div></div>`;}
@@ -2515,6 +2531,9 @@ async function pdfMulti(sp){
 /* ===== Novedades: se muestran una vez después de cada actualización con cambios visibles ===== */
 /* Para cada versión nueva con cambios que el usuario deba conocer, agregá una entrada al inicio. Los arreglos sin cambios visibles no llevan entrada. */
 const NOVEDADES=[
+ {ver:'2026.12.11-1',fecha:'2026-12-11',items:[
+  {i:'grid',tag:'n',t:'Aparecé en Tiendas Catrachas',d:'Publicá tus paquetes y artículos con foto y precio «desde» en molinasoluciones.com. Los clientes ven tu vitrina y te piden la cotización por WhatsApp.',donde:'Ajustes › Aparecer en Tiendas Catrachas',ir:"go('aj')"}
+ ]},
  {ver:'2026.10.30-3',fecha:'2026-10-30',items:[
   {i:'mic',tag:'n',t:'Elegí el color de fondo en vivo',d:'En el modo En vivo tocá el botón de paleta: negro, azul noche, vino, esmeralda, crema o blanco. Los claros sirven al aire libre.',donde:'Maestro de ceremonia › En vivo',ir:"go('mc')"}
  ]},
@@ -2583,6 +2602,7 @@ function novVer(L,todas){
 function novIr(k){const x=(window._novI||[])[k];if(!x)return;DL.close();new Function(x.ir)();setTimeout(()=>toast('👉 '+x.donde,4500),150);}
 /* ===== Ayuda con buscador: explica y lleva al lugar ===== */
 const AYUDA=[
+ ['Tiendas Catrachas','Aparecer en Tiendas Catrachas con mis servicios','tiendas catrachas directorio vitrina molinasoluciones publicar catalogo clientes internet google',['Abrí Ajustes › Aparecer en Tiendas Catrachas.','Escribí tu ciudad y encendé el interruptor.','En "Qué se publica" elegí tus paquetes y servicios.'],"go('aj')",'#pVit'],
  ['Contratos','Ver todos los contratos y cuáles faltan por firmar','contratos lista firmados borrador pendientes firmar enviar',['Abrí Menú › Contratos.','Tocá Borradores, Esperando firma o Firmados para filtrar.','Desde ahí podés enviarlo para firmar o ver el PDF.'],"go('cons')",''],
  ['Contratos','Editar los modelos de contrato (cláusulas)','modelo plantilla clausulas contrato editar boda xv',['Abrí Menú › Contratos › Modelos.','Elegí el tipo de contrato y editá, agregá, quitá u ordená las cláusulas.','Se usan en los contratos nuevos de ese tipo.'],"S.consTab='mod';go('cons')",''],
  ['Contratos','Guardar el representante, la identidad y la ciudad para todos los contratos','representante identidad ciudad contrato negocio datos llenar solos',['Abrí Ajustes.','En "Datos para los contratos" escribí el representante, su identidad y la ciudad.','Se llenan solos en cada contrato.'],"go('aj')",'#pConDatos'],
@@ -2781,11 +2801,78 @@ function csvBco(id){
 }
 
 /* ===== Ajustes y respaldo ===== */
+/* ===== Vitrina en Tiendas Catrachas (molinasoluciones.com) =====
+   El negocio elige qué artículos y paquetes se publican. La app manda una copia (sin datos de clientes) al Apps Script;
+   el sitio de Tiendas Catrachas la lee y la página pública ?v=<código> la muestra con «Cotizar por WhatsApp».
+   El código público (vid) es al azar y no es el ID de la cuenta. */
+const VIT_SITIO='https://molinasoluciones.com/';
+const VIT=()=>{D.cfg=CF();D.cfg.vit=D.cfg.vit||{on:false,vid:'',ciudad:'',frase:'',sobre:'',sel:{},paq:{}};const v=D.cfg.vit;v.sel=v.sel||{};v.paq=v.paq||{};return v;};
+const vitArtOn=(v,c)=>c.id in v.sel?!!v.sel[c.id]:!!(c.foto&&c.precio>0);
+const vitPaqOn=(v,pk)=>pk.id in v.paq?!!v.paq[pk.id]:true;
+const paqTotal=pk=>paqLineas(pk).reduce((s,x)=>s+x.sub,0);
+const paqFoto=pk=>{const x=paqLineas(pk).find(x=>x.c.foto);return x?x.c.foto:'';};
+function vitSnap(){const v=VIT(),c=CF();
+  const paq=D.paquetes.filter(pk=>vitPaqOn(v,pk)&&paqTotal(pk)>0).slice(0,20).map(pk=>({id:'p-'+pk.id,tipo:'paq',nombre:pk.nombre,cat:'Paquetes',foto:paqFoto(pk),precio:paqTotal(pk),
+    desc:(pk.inv?`Para ${pk.inv} invitados. `:'')+'Incluye: '+paqLineas(pk).map(x=>`${fCant(x.q)} ${x.c.nombre}`).join(', ')}));
+  const art=D.catalogo.filter(x=>vitArtOn(v,x)&&x.precio>0).slice(0,40).map(x=>({id:'a-'+x.id,tipo:'art',nombre:x.nombre,cat:x.cat||'Servicios',foto:x.foto||'',precio:x.precio,unidad:UNI[x.unidad||'u']||'',desc:x.nota||''}));
+  return{vid:v.vid,neg:D.negocio,ciudad:v.ciudad.trim(),frase:v.frase.trim(),sobre:v.sobre.trim(),tel:c.tel||'',dir:c.dir||'',logo:c.logo||'',eslogan:c.eslogan||'',tema:c.tema||'ciruela',items:[...paq,...art]};}
+let _vitT=null,_vitH='';
+function vitLater(force){const v=(D.cfg||{}).vit;if(!CLOUD||!v||(!v.on&&!force))return;clearTimeout(_vitT);_vitT=setTimeout(vitPush,force?300:8000);}
+async function vitPush(){const v=VIT();if(!CLOUD)return;
+  const body=v.on?vitSnap():null,h=JSON.stringify(body||{off:v.vid});if(h===_vitH)return;
+  try{const r=await licCall('vitrina',{vitrina:body,vid:v.vid,on:!!v.on});if(r&&r.ok&&r.vitrina!==undefined){_vitH=h;if(S.tab==='aj'&&$('vitEst'))$('vitEst').innerHTML=vitEstado(true);}
+    else if(r&&r.msg)toast(r.msg,5000);else if(S.tab==='aj'&&$('vitEst'))$('vitEst').innerHTML=vitEstado(false,1);}catch(e){}}
+function vitEstado(ok,srv){const v=VIT();if(!v.on)return'<span class="badge r">Apagada</span>';
+  return srv?'<span class="badge g">Falta actualizar el servidor</span>':ok?'<span class="badge">Publicada · se ve en Tiendas Catrachas en unas 2 horas</span>':'<span class="badge au">Guardando…</span>';}
+function vitOn(on){const v=VIT();if(on&&!v.ciudad.trim()){toast('Escribí primero la ciudad de tu negocio',3500);render();return;}
+  if(on&&!v.vid)v.vid=(Date.now().toString(36)+Math.random().toString(36).slice(2,8)).slice(-10);v.on=!!on;save();render();vitLater(true);}
+function vitSet(f,val){const v=VIT();v[f]=val;saveLater();if(v.on)vitLater();}
+function vitSel(k,id,on){const v=VIT();v[k][id]=!!on;saveLater();if(v.on)vitLater();const n=$('vitN');if(n)n.textContent=vitSnap().items.length;}
+const vitURL=()=>{const v=VIT();return location.origin+location.pathname+'?v='+v.vid;};
+function vitPanel(){const v=VIT(),c=CF(),n=vitSnap().items.length;
+  if(!CLOUD)return`<div class="panel" id="pVit"><h3>Tiendas Catrachas</h3><p class="note" style="margin:0">Disponible en la versión en línea de la app.</p></div>`;
+  return`<div class="panel" id="pVit"><div class="row sp" style="margin-bottom:4px"><h3 style="margin:0">Aparecer en Tiendas Catrachas</h3>
+    <label class="sw"><input type="checkbox" ${v.on?'checked':''} onchange="vitOn(this.checked)"><span></span></label></div>
+    <p class="note">Tu negocio sale en <b>molinasoluciones.com</b>, el directorio de negocios hondureños, con las fotos y precios que elijas abajo. Los clientes te piden la cotización por WhatsApp.</p>
+    <div id="vitEst" style="margin-bottom:10px">${vitEstado(!!_vitH)}</div>
+    <div class="g2"><label class="fld"><span>Ciudad donde está tu negocio *</span><input value="${esc(v.ciudad)}" list="dlCiud" placeholder="San Pedro Sula" oninput="vitSet('ciudad',this.value)"></label>
+      <label class="fld"><span>Frase corta (ej. Decoración elegante para tus eventos)</span><input value="${esc(v.frase)}" maxlength="80" oninput="vitSet('frase',this.value)"></label></div>
+    <label class="fld"><span>Sobre tu negocio</span><textarea rows="3" maxlength="300" oninput="vitSet('sobre',this.value)">${esc(v.sobre)}</textarea></label>
+    ${!c.tel?'<p class="note neg" style="margin:0 0 8px">⚠ Poné tu teléfono en "Datos para las cotizaciones": es el WhatsApp al que te escriben.</p>':''}
+    <datalist id="dlCiud">${['Tegucigalpa','San Pedro Sula','La Ceiba','Choloma','El Progreso','Comayagua','Choluteca','Danlí','Siguatepeque','Juticalpa','Villanueva','Puerto Cortés','Santa Rosa de Copán','Tela','Santa Bárbara','Roatán'].map(x=>`<option value="${x}">`).join('')}</datalist>
+    <details style="margin-top:6px"><summary style="cursor:pointer;font-weight:600">Qué se publica · <span id="vitN">${n}</span> elegidos</summary>
+      <p class="note">Solo salen los que tienen precio. Recomendamos que tengan foto.</p>
+      ${D.paquetes.length?`<div class="note" style="margin:8px 0 2px;font-weight:600">Paquetes</div>${D.paquetes.map(pk=>{const t=paqTotal(pk);return`<label class="vitsel">${paqFoto(pk)?`<img class="thumb" src="${paqFoto(pk)}" alt="" style="width:40px;height:40px">`:`<span class="thumb ph" style="width:40px;height:40px">${ic('camera',16)}</span>`}<span class="t"><b>${esc(pk.nombre)}</b><br><span class="note">${t?'Desde '+fmt(t):'Sin precio'}</span></span><input type="checkbox" ${vitPaqOn(v,pk)?'checked':''} ${t?'':'disabled'} onchange="vitSel('paq','${pk.id}',this.checked)"></label>`;}).join('')}`:''}
+      ${D.catalogo.length?`<div class="note" style="margin:12px 0 2px;font-weight:600">Artículos y servicios</div>${D.catalogo.map(x=>`<label class="vitsel">${thumb(x,40)}<span class="t"><b>${esc(x.nombre)}</b><br><span class="note">${x.precio?fmt(x.precio)+' '+(UNI[x.unidad||'u']||''):'Sin precio'}</span></span><input type="checkbox" ${vitArtOn(v,x)?'checked':''} ${x.precio?'':'disabled'} onchange="vitSel('sel','${x.id}',this.checked)"></label>`).join('')}`:'<p class="note">Agregá tus servicios en Servicios › Catálogo.</p>'}
+    </details>
+    ${v.on&&v.vid?`<div class="row" style="margin-top:12px"><button class="btn" onclick="window.open(vitURL(),'_blank')">${ic('eye',16)} Ver mi vitrina</button><button class="btn" onclick="navigator.clipboard&&navigator.clipboard.writeText(vitURL()+'&src=wa').then(()=>toast('✓ Enlace copiado'))">Copiar enlace</button></div>`:''}</div>`;}
+/* Página pública de la vitrina (?v=código) */
+async function vitInit(){
+  try{const r=await pubCall('vitrinaVer',{vid:PUBQ.get('v')});if(!r||!r.ok||!r.vitrina)throw new Error((r&&r.msg)||'Esta vitrina no está disponible.');
+    const t=r.vitrina;applyTema(t.tema||'ciruela');document.title=t.neg+' · Tiendas Catrachas';vitPage(t);}
+  catch(e){$('main').innerHTML=`<div class="pubbox"><div class="panel empty"><b>No pudimos abrir esta vitrina.</b><br>${esc(e.message&&!/fetch|json/i.test(e.message)?e.message:'Revisá tu conexión a internet e intentá de nuevo.')}</div></div>`;}
+}
+function vitPage(t){const tel=telWA(t.tel),src=PUBQ.get('src')==='catrachas'?' (lo vi en Tiendas Catrachas)':'',sel=PUBQ.get('p')||'';
+  const wa=txt=>tel?`https://wa.me/${tel}?text=${encodeURIComponent(txt)}`:'';
+  const card=x=>`<div class="vit-c${x.id===sel?' hi':''}" id="it-${esc(x.id)}"><div class="ph" ${x.foto?`style="background-image:url('${x.foto}')"`:''}>${x.foto?'':ic('camera',30)}</div>
+    <div class="b"><b>${esc(x.nombre)}</b>${x.desc?`<span class="note">${esc(x.desc.slice(0,140))}${x.desc.length>140?'…':''}</span>`:''}<span class="pr">${x.tipo==='paq'?'Desde ':''}${fmt(x.precio)}${x.tipo==='art'&&x.unidad?` <span class="note" style="font-weight:400">${esc(x.unidad)}</span>`:''}</span>
+    ${tel?`<a class="btn sm wa" href="${esc(wa(`Hola 👋 Me interesa cotizar: *${x.nombre}*${src}. ¿Me pueden dar más información?`))}" target="_blank" rel="noopener">${ic('send',15)} Cotizar</a>`:''}</div></div>`;
+  const paq=t.items.filter(x=>x.tipo==='paq'),cats=[...new Set(t.items.filter(x=>x.tipo==='art').map(x=>x.cat))];
+  $('main').innerHTML=`<div class="vit"><div class="vit-h">${t.logo?`<img class="lg" src="${t.logo}" alt="">`:''}<h1 class="serif">${esc(t.neg)}</h1><div class="k">Decoración y eventos · ${esc(t.ciudad)}</div>${t.frase?`<p>${esc(t.frase)}</p>`:''}${t.sobre?`<p style="font-size:14px">${esc(t.sobre)}</p>`:''}
+    <div class="vit-cta">${tel?`<a class="btn wa" href="${esc(wa(`Hola 👋 Quiero cotizar un evento${src}.`))}" target="_blank" rel="noopener">${ic('send',17)} Pedir cotización por WhatsApp</a>`:''}</div>${t.dir?`<div class="note">${esc(t.dir)}</div>`:''}</div>
+    ${paq.length?`<div class="vit-s">Paquetes</div><div class="vit-g">${paq.map(card).join('')}</div>`:''}
+    ${cats.map(c=>`<div class="vit-s">${esc(c)}</div><div class="vit-g">${t.items.filter(x=>x.tipo==='art'&&x.cat===c).map(card).join('')}</div>`).join('')}
+    ${t.items.length?'':'<div class="panel empty">Pronto vas a ver aquí los servicios de este negocio.</div>'}
+    <p class="note" style="text-align:center;margin-top:18px">Precios de referencia: el precio final depende de tu evento y se confirma en la cotización.</p>
+    <div class="vit-f">Descubrí más negocios hondureños en <a href="${VIT_SITIO}?src=eventos">Tiendas Catrachas</a></div></div>`;
+  if(sel){const el=document.getElementById('it-'+sel);if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),300);}
+}
 function vAjustes(){
   return`<div class="hd"><h2 class="sec">Ajustes</h2></div>
   ${licPanel()}
   <div class="panel"><h3>Datos del negocio</h3><div class="row"><input id="inNeg" value="${esc(D.negocio)}" style="flex:1;min-width:200px"><button class="btn pri" onclick="D.negocio=$('inNeg').value.trim()||'Mi Negocio';save();render()">Guardar</button></div></div>
   ${cfgPanel()}
+  ${vitPanel()}
   ${fuentesPanel()}
   <div class="panel" id="pConDatos"><h3>Datos para los contratos</h3><p class="note">Se llenan solos en cada contrato nuevo.</p><div class="g2">${[['conRep','Nombre del representante del negocio'],['conRepId','Identidad del representante'],['conCiudad','Ciudad donde se firman los contratos']].map(([k,l])=>`<label class="fld"><span>${l}</span><input value="${esc(CF()[k]||'')}" oninput="cfgSet('${k}',this.value)"></label>`).join('')}</div></div>
   <div class="panel"><h3>Cobros</h3><label class="fld" style="max-width:420px"><span>El saldo de un evento se cobra cuántos días antes</span><input inputmode="numeric" value="${diasCobro()}" onchange="cfgSet('diasCobro',parseInt(this.value)||0);render()"></label><p class="note" style="margin:0">Se usa para los recordatorios del Inicio y para el plan de pagos sugerido.</p></div>
@@ -3067,7 +3154,7 @@ function licPanel(){
 }
 
 /* ===== Aviso de versión nueva (para la app instalada y la web) ===== */
-const APP_VER='2026.10.30-3';
+const APP_VER='2026.12.11-1';
 let _verT=0;
 async function verCheck(){
   if(PUBT)return;if(Date.now()-_verT<60000)return;_verT=Date.now();
